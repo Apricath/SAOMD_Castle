@@ -1,0 +1,17 @@
+{
+  "apk": "inputs/saomd6.apk",
+  "scout_banner": "src/assets/scout/os-cover.png",
+  "target": "phone",
+  "ndk": "C:/Android/ndk/27.2.12479018",
+  "sdk": "C:/Android",
+  "jdk": "C:/Java/jdk-17",
+  "gcc": "C:/mingw64/bin/gcc.exe",
+  "build_tools": "34.0.0",
+  "android_platform": "android-34",
+  "keystore": "inputs/local-signing.p12",
+  "key_alias": "your-existing-alias",
+  "store_password_env": "SAOMD_STORE_PASSWORD",
+  "key_password_env": "SAOMD_KEY_PASSWORD",
+  "work": "build/current",
+  "dist": "dist/current"
+}

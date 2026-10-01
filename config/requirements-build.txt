@@ -1,0 +1,5 @@
+flatbuffers==23.3.3
+lief==1.0.0
+capstone==5.0.9
+pyelftools==0.32
+Pillow==11.3.0

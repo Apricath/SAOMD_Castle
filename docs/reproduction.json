@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-01",
+  "release": "R24 FIX5",
+  "target": "phone",
+  "input_apk_sha256": "8a8a7f32cb3430e47699b93463077b7379dd77d1a8bff0624f14ae90afd2cddd",
+  "build_commit": "15ea2e443f31c784024a1a7abf36cef20bc6c26c",
+  "build_dirty": false,
+  "upstream_snapshot": "6254f73",
+  "upstream_fix5_implementation": "4061995",
+  "dependencies": {
+    "flatbuffers": "23.3.3",
+    "lief": "1.0.0",
+    "capstone": "5.0.9",
+    "pyelftools": "0.32",
+    "Pillow": "11.3.0"
+  },
+  "steps": {
+    "modules": 53,
+    "failed": 0,
+    "dirty": 0
+  },
+  "tests": {
+    "host_python_cases": 113,
+    "standalone_config_signing_comparison_cases": 15,
+    "additional_native_and_java_assertions": "PASS"
+  },
+  "abi": [
+    "armeabi-v7a",
+    "arm64-v8a"
+  ],
+  "device_testing": "NOT RUN",
+  "reference_comparison": {
+    "status": "PASS",
+    "baseline_apk_sha256": "3757ca489d88822ab2e4f8cd15524a4bb9d5da6f4af81685933daa976ae397a6",
+    "candidate_apk_sha256": "6cbc6f48ef829714e16fb8c11d5016a68696f527c6871bd044da91e234065963",
+    "baseline_apk_bytes": 2812615850,
+    "candidate_apk_bytes": 2812386474,
+    "baseline_entry_count": 42668,
+    "candidate_entry_count": 42668,
+    "compared_entries": 42668,
+    "include_v1_signatures": true,
+    "excluded_baseline_entries": 0,
+    "excluded_candidate_entries": 0,
+    "missing_entries": [],
+    "added_entries": [],
+    "payload_differences": [],
+    "baseline_payload_tree_sha256": "b42758bb2a6a851d7cbb83bd900b7e2198a357faec3b2a766ce710c204ce3afb",
+    "candidate_payload_tree_sha256": "b42758bb2a6a851d7cbb83bd900b7e2198a357faec3b2a766ce710c204ce3afb",
+    "entries_with_zip_metadata_differences": 823,
+    "note": "Payload equality does not require identical compression, ZIP metadata or APK v2/v3 signing blocks.",
+    "device_testing": "NOT RUN"
+  }
+}

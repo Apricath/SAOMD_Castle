@@ -12,7 +12,7 @@
 | Android NDK | 27.2.12479018 |
 | Android SDK Build Tools | 34.0.0 |
 | Android platform | android-34 |
-| JDK | 17 |
+| JDK | 17.0.10 |
 | MinGW-w64 GCC | 15.2.0，x86_64-win32-seh，MinGW-Builds |
 | Python 包 | requirements 中固定的 FlatBuffers、LIEF、Capstone、pyelftools、Pillow |
 
@@ -111,3 +111,14 @@ generate 不调用签名，但当前预检仍要求配置的签名库文件存�
 主机回归须在完整生成之后运行，因为需要 generated 目录中的头文件和数据。报告位于 `<work>/reports/`，包含 `provenance.json`、`steps.json`、`package-validation.json`、ABI/Scout/Slay 校验及测试日志。错误日志会保留具体失败模块。
 
 这些命令不会安装 APK、使用 ADB 或运行模拟器。手机验收仍需用户自行进行。与已发布 R24 FIX5 的内容比较及已知差异见[复现记录](REPRODUCTION.md)。
+
+若本机另有参考 R24 FIX5 包，可比较解压内容（参考包只用于额外核对，不是构建输入）：
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.build.compare_release `
+  'D:\local-reference\saomd-castle-rebuild-r24-fix5.apk' `
+  'dist/current/saomd-castle-rebuild-r24-fix5.apk' `
+  --report build/current/reports/reference-comparison.json
+```
+
+默认排除 v1 签名条目，便于使用自己的签名；使用相同签名身份时增加 `--include-signatures`。所有游戏数据、图片、DEX 和原生库均按解压后的完整 SHA-256 比较，不使用 CRC 相同作为内容相同的最终依据。此检查不会比较 ZIP 时间戳、压缩表示及 ZIP 外的 v2/v3 签名块；签名有效性由打包检查单独验证。
